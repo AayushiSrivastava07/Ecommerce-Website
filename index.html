@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopEase Complete Store</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button id="loginTab" class="auth-tab active">Login</button>
+      <button id="signupTab" class="auth-tab">Sign Up</button>
+    </div>
+    <div id="authTitle" class="auth-title">Welcome back</div>
+    <div id="authSub" class="auth-sub">Login to continue shopping</div>
+
+    <form id="loginForm">
+      <input id="loginEmail" type="email" class="form-control auth-input mb-3" placeholder="Email" required>
+      <input id="loginPassword" type="password" class="form-control auth-input mb-3" placeholder="Password" required>
+      <div class="d-flex justify-content-between mb-3">
+        <!-- <small class="text-muted">Admin: admin@shop.com / admin123</small> -->
+        <a href="#" id="fakeForgot">Forgot?</a>
+      </div>
+      <button class="btn btn-primary w-100 auth-btn">Login</button>
+      <div class="auth-footer">New here? <a href="#" id="goSignupLink">Create an account</a></div>
+    </form>
+
+    <form id="signupForm" class="d-none">
+      <input id="signupName" type="text" class="form-control auth-input mb-3" placeholder="Full Name" required>
+      <input id="signupEmail" type="email" class="form-control auth-input mb-3" placeholder="Email" required>
+      <input id="signupPassword" type="password" class="form-control auth-input mb-3" placeholder="Password" required>
+      <input id="signupPassword2" type="password" class="form-control auth-input mb-3" placeholder="Re-enter Password" required>
+      <button class="btn btn-success w-100 auth-btn">Sign Up</button>
+      <div class="auth-footer">Already have an account? <a href="#" id="goLoginLink">Login</a></div>
+    </form>
+  </div>
+</div>
+
+<div id="appRoot" class="app-root d-none">
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm top-nav">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand brand-text" href="#">ShopEase</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <form class="d-flex mx-auto search-box">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="Search products">
+        </form>
+        <div class="d-flex align-items-center gap-3 ms-auto">
+          <button id="cartBtn" class="btn btn-outline-primary position-relative rounded-pill px-3">
+            <span class="me-1">🛒</span>Cart
+            <span id="cartCount" class="cart-badge">0</span>
+          </button>
+          <div class="dropdown">
+            <button class="btn user-chip dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
+              <div class="user-avatar me-2" id="userInitial"></div>
+              <span id="userNameLabel"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button class="dropdown-item" id="openUserDashboard">User Dashboard</button></li>
+              <li><button class="dropdown-item d-none" id="openAdminDashboard">Admin Panel</button></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item" id="logoutBtn">Logout</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid py-4 ss">
+    <div class="row g-3">
+      <div class="col-lg-3">
+        <div class="side-panel">
+          <h5>Filters</h5>
+          <div class="mb-3">
+            <label class="form-label small">Category</label>
+            <select id="filterCategory" class="form-select">
+              <option value="">All</option>
+              <option value="Shoes">Shoes</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Gadgets">Gadgets</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Max Price</label>
+            <input type="range" id="filterPrice" class="form-range" min="20" max="3000" value="3000">
+            <div class="d-flex justify-content-between small">
+              <span>$20</span>
+              <span id="priceLabel">$3000</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Sort</label>
+            <select id="sortSelect" class="form-select">
+              <option value="">Default</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Rating: High to Low</option>
+            </select>
+          </div>
+          <h6>Quick Stats</h6>
+          <div class="mini-stat"><span>Items in cart</span><strong id="quickCartCount">0</strong></div>
+          <div class="mini-stat"><span>Total orders</span><strong id="quickOrderCount">0</strong></div>
+        </div>
+      </div>
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="section-title mb-0">Featured Products</h4>
+          <span class="small text-muted" id="productCountLabel"></span>
+        </div>
+        <div id="productGrid" class="row g-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cartDrawer" class="cart-drawer">
+  <div class="cart-header d-flex justify-content-between align-items-center">
+    <h5>Shopping Cart</h5>
+    <button class="btn-close" id="closeCart"></button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="d-flex justify-content-between mb-2">
+      <span>Total</span>
+      <strong>$<span id="cartTotal">0</span></strong>
+    </div>
+    <button class="btn btn-success w-100 mb-2" id="checkoutBtn">Place Order</button>
+    <button class="btn btn-outline-secondary w-100" id="clearCartBtn">Clear Cart</button>
+  </div>
+</div>
+
+<div id="cartBackdrop" class="cart-backdrop"></div>
+
+<div class="modal fade" id="userDashboardModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content dashboard-modal">
+      <div class="modal-header">
+        <h5>User Dashboard</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3 mb-3">
+          <div class="col-md-4"><div class="dash-card"><span class="dash-label">Total Orders</span><h3 id="udTotalOrders">0</h3></div></div>
+          <div class="col-md-4"><div class="dash-card"><span class="dash-label">Pending</span><h3 id="udPendingOrders">0</h3></div></div>
+          <div class="col-md-4"><div class="dash-card"><span class="dash-label">Delivered</span><h3 id="udDeliveredOrders">0</h3></div></div>
+        </div>
+        <h6>My Orders</h6>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="small text-muted">
+              <tr><th>ID</th><th>Total</th><th>Status</th><th>Placed</th><th>Track</th></tr>
+            </thead>
+            <tbody id="userOrdersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="adminDashboardModal">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content dashboard-modal">
+      <div class="modal-header">
+        <h5>Admin Panel</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><div class="dash-card"><span class="dash-label">Users</span><h3 id="adUsers">0</h3></div></div>
+          <div class="col-md-3"><div class="dash-card"><span class="dash-label">Orders</span><h3 id="adOrders">0</h3></div></div>
+          <div class="col-md-3"><div class="dash-card"><span class="dash-label">Pending</span><h3 id="adPending">0</h3></div></div>
+          <div class="col-md-3"><div class="dash-card"><span class="dash-label">Delivered</span><h3 id="adDelivered">0</h3></div></div>
+        </div>
+
+        <div class="border rounded-3 p-3 mb-4">
+          <h6>Add New Product</h6>
+          <div class="row g-2">
+            <div class="col-md-4"><input id="newProdName" class="form-control" placeholder="Name"></div>
+            <div class="col-md-2"><input id="newProdPrice" type="number" class="form-control" placeholder="Price"></div>
+            <div class="col-md-3">
+              <select id="newProdCategory" class="form-select">
+                <option value="Shoes">Shoes</option><option value="Clothing">Clothing</option>
+                <option value="Electronics">Electronics</option><option value="Gadgets">Gadgets</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="col-md-3"><button id="addProductBtn" class="btn btn-primary w-100">Add Product</button></div>
+          </div>
+        </div>
+
+        <h6>Products</h6>
+        <div class="row g-3 mb-4" id="adminProductsGrid"></div>
+
+        <h6>Orders</h6>
+        <div class="table-responsive">
+          <table class="table align-middle small">
+            <thead class="text-muted">
+              <tr><th>ID</th><th>User</th><th>Total</th><th>Status</th><th>Placed</th><th>Change</th></tr>
+            </thead>
+            <tbody id="adminOrdersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="trackingModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content tracking-modal">
+      <div class="modal-header">
+        <h6>Order Tracking</h6>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small text-muted" id="trackingOrderId"></p>
+        <div class="tracking-steps">
+          <div class="tracking-step"><div class="circle" data-step="Placed"></div><span>Placed</span></div>
+          <div class="tracking-step"><div class="circle" data-step="Processing"></div><span>Processing</span></div>
+          <div class="tracking-step"><div class="circle" data-step="Shipped"></div><span>Shipped</span></div>
+          <div class="tracking-step"><div class="circle" data-step="Delivered"></div><span>Delivered</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <h6>ShopEase © 2025</h6>
+  <p class="text-muted mb-1">Your all-in-one shopping destination</p>
+  <div class="d-flex justify-content-center gap-3">
+    <a href="#" class="text-muted small">Privacy Policy</a>
+    <a href="#" class="text-muted small">Terms</a>
+    <a href="#" class="text-muted small">Support</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/script2_products.js"></script>
+<script src="js/script3_cart.js"></script>
+<script src="js/script4_orders.js"></script>
+<script src="js/script5_admin.js"></script>
+<script src="js/script1_auth.js"></script>
+
+</body>
+</html>
